@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculdade de Educação e Tecnologia do Espírito Santo — Pós-Graduação em Canto Coral</title>
+<style>
+  :root {
+    --navy: #0B1F3F;
+    --royal: #1E4C8C;
+    --cyan: #2DA8D8;
+    --light: #F5F8FC;
+    --white: #FFFFFF;
+    --gold: #C5A059;
+    --text: #1A1A1A;
+    --text-light: #555555;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--light);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+    color: var(--white);
+    text-align: center;
+  }
+  .hero .brand {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 900px;
+  }
+  .hero h1 span { color: var(--cyan); }
+  .hero .subtitle {
+    font-size: 22px;
+    margin-top: 20px;
+    opacity: 0.9;
+    max-width: 700px;
+  }
+  .badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+  .stats-hero {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 40px;
+  }
+  .stat-hero { text-align: center; }
+  .stat-hero .num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .stat-hero .label { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+  .cta-hero {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(45,168,216,0.35);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); }
+
+  /* COMMON SECTIONS */
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-header .eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .section-header h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--navy);
+    max-width: 800px;
+  }
+  .section-header p {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 700px;
+    margin-top: 12px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* DOR DO MERCADO */
+  .pain-section { background: var(--white); }
+  .pain-card .card-icon { background: rgba(255,90,90,0.1); color: #FF5A5A; }
+
+  /* PÚBLICO-ALVO */
+  .audience-section { background: var(--light); }
+  .audience-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .audience-card .avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal), var(--cyan));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 16px;
+  }
+  .audience-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .audience-card p { font-size: 14px; color: var(--text-light); }
+
+  /* COMPETÊNCIAS */
+  .comp-section { background: var(--white); }
+  .comp-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .comp-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal), var(--cyan));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .comp-item h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .comp-item p { font-size: 14px; color: var(--text-light); }
+
+  /* DISCIPLINAS */
+  .disc-section { background: var(--light); }
+  .disc-block {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .disc-block h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .disc-block h3 .icon { font-size: 22px; }
+  .disc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .disc-tag {
+    background: var(--light);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* CORPO DOCENTE */
+  .faculty-section { background: var(--white); }
+  .faculty-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  .faculty-card .faculty-photo {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--royal));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 auto 16px;
+  }
+  .faculty-card h3 { font-size: 18px; font-weight: 700; color: var(--navy); }
+  .faculty-card .role {
+    font-size: 13px;
+    color: var(--cyan);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 6px 0;
+  }
+  .faculty-card .area {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+  .faculty-card .highlight {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    font-size: 13px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* DIFERENCIAIS */
+  .diff-section { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%); color: var(--white); }
+  .diff-section .section-header h2 { color: var(--white); }
+  .diff-section .section-header p { color: rgba(255,255,255,0.8); }
+  .diff-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(4px);
+  }
+  .diff-card .card-icon { background: rgba(45,168,216,0.2); color: var(--cyan); }
+  .diff-card h3 { color: var(--white); }
+  .diff-card p { color: rgba(255,255,255,0.8); }
+
+  /* MERCADO */
+  .market-section { background: var(--light); }
+  .market-card .card-icon { background: rgba(30,76,140,0.1); color: var(--royal); }
+
+  /* PROVA SOCIAL */
+  .social-section { background: var(--white); text-align: center; }
+  .social-proof {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  .social-item { text-align: center; }
+  .social-item .num { font-size: 48px; font-weight: 800; color: var(--cyan); }
+  .social-item .label { font-size: 15px; color: var(--text-light); margin-top: 4px; }
+  .instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  /* ESTRUTURA */
+  .structure-section { background: var(--light); }
+  .structure-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  .structure-card .big-icon {
+    font-size: 42px;
+    margin-bottom: 16px;
+  }
+  .structure-card h3 { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .structure-card p { font-size: 15px; color: var(--text-light); }
+  .structure-card .meta {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--cyan);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* INVESTIMENTO */
+  .price-section { background: var(--white); text-align: center; }
+  .price-boxes {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .price-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border: 2px solid var(--light);
+    min-width: 300px;
+    text-align: center;
+  }
+  .price-box.featured {
+    border-color: var(--cyan);
+    box-shadow: 0 8px 30px rgba(45,168,216,0.2);
+  }
+  .price-box .plan {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+  .price-box .price {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .price-box .price span { font-size: 16px; font-weight: 500; color: var(--text-light); }
+  .price-box .desc {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-top: 12px;
+  }
+  .price-box .btn { margin-top: 24px; width: 100%; justify-content: center; }
+  .urgency-bar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  /* CTA FINAL */
+  .cta-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+    color: var(--white);
+    text-align: center;
+  }
+  .cta-section h2 { font-size: 40px; font-weight: 800; max-width: 800px; }
+  .cta-section h2 span { color: var(--cyan); }
+  .cta-section p { font-size: 18px; opacity: 0.9; max-width: 600px; margin-top: 16px; }
+  .contacts {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .contact-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--white);
+    transition: background 0.2s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,0.2); }
+  .contact-item .icon { font-size: 20px; }
+
+  /* FLOATING WHATSAPP */
+  .fab-wa {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 100;
+    transition: transform 0.2s;
+  }
+  .fab-wa:hover { transform: scale(1.1); }
+
+  /* PRINT */
+  @media print {
+    .page { page-break-after: always; min-height: auto; padding: 40px 20px; }
+    .page:last-child { page-break-after: auto; }
+    .fab-wa, .btn { display: none !important; }
+  }
+
+  /* TABLE */
+  .table-wrap { width: 100%; max-width: 1000px; overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    font-size: 14px;
+  }
+  th, td { padding: 14px 16px; text-align: left; }
+  th {
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+  }
+  tr:nth-child(even) { background: var(--light); }
+  tr:hover { background: rgba(45,168,216,0.08); }
+  td { border-bottom: 1px solid rgba(0,0,0,0.04); color: var(--text); }
+  .docente-name { font-weight: 700; color: var(--navy); }
+  .module-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal), var(--cyan));
+    color: var(--white);
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  /* Workshop box */
+  .workshop-box {
+    background: linear-gradient(135deg, var(--royal), var(--cyan));
+    color: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 20px;
+    max-width: 1000px;
+    width: 100%;
+  }
+  .workshop-box .wk-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+  .workshop-box .wk-title { font-size: 18px; font-weight: 700; }
+  .workshop-box .wk-desc { font-size: 14px; opacity: 0.9; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="page hero">
+  <div class="brand">Faculdade de Educação e Tecnologia do Espírito Santo — Polo Alpha</div>
+  <h1>Pós-Graduação em <span>Canto e Coral</span></h1>
+  <p class="subtitle">Formação completa para regentes e educadores musicais. Teoria, prática e regência aplicada em um único curso EAD com aulas ao vivo.</p>
+  <div class="badges">
+    <span class="badge">✅ Pós-Graduação Lato Sensu</span>
+    <span class="badge">🎓 100% EAD com aulas ao vivo</span>
+    <span class="badge">📜 Certificação reconhecida pelo MEC</span>
+    <span class="badge">🚀 Início imediato</span>
+  </div>
+  <div class="stats-hero">
+    <div class="stat-hero"><div class="num">360h</div><div class="label">Carga horária</div></div>
+    <div class="stat-hero"><div class="num">10.000+</div><div class="label">Alunos certificados</div></div>
+    <div class="stat-hero"><div class="num">4.9/5</div><div class="label">Avaliação dos alunos</div></div>
+  </div>
+  <div class="cta-hero">
+    <a href="https://wa.me/c/5511972425302" class="btn btn-primary">💬 Falar com o Polo Alpha</a>
+    <a href="#investimento" class="btn btn-secondary">👇 Ver investimento</a>
+  </div>
+</section>
+
+<!-- DOR DO MERCADO -->
+<section class="page pain-section">
+  <div class="section-header">
+    <div class="eyebrow">O problema que resolvemos</div>
+    <h2>Por que regentes e cantores precisam dessa pós?</h2>
+    <p>O mercado de música coral no Brasil exige profissionais mais preparados. Veja o que falta:</p>
+  </div>
+  <div class="card-grid">
+    <div class="card pain-card">
+      <div class="card-icon">😰</div>
+      <h3>Falta de formação prática</h3>
+      <p>A maioria dos cursos é teórica demais. Aqui você ensaia, regencia e aplica desde o primeiro módulo.</p>
+    </div>
+    <div class="card pain-card">
+      <div class="card-icon">📉</div>
+      <h3>Dificuldade em liderar grupos vocais</h3>
+      <p>Conduzir um coral exige mais do que batuta. Exige didática, psicologia de grupo e gestão de ensaios.</p>
+    </div>
+    <div class="card pain-card">
+      <div class="card-icon">🤷‍♂️</div>
+      <h3>Ausência de técnica aplicada</h3>
+      <p>Saber cantar não é suficiente. É preciso dominar afinação, sonoridade em grupo e regência real.</p>
+    </div>
+    <div class="card pain-card">
+      <div class="card-icon">💸</div>
+      <h3>Remuneração abaixo do potencial</h3>
+      <p>Sem titulação de pós-graduação, o profissional cobra menos e perde oportunidades para concursos e editais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PÚBLICO-ALVO -->
+<section class="page audience-section">
+  <div class="section-header">
+    <div class="eyebrow">Para quem é</div>
+    <h2>Quem deve fazer essa pós-graduação?</h2>
+    <p>Se você se identifica com algum desses perfis, essa formação foi feita para você.</p>
+  </div>
+  <div class="card-grid">
+    <div class="audience-card">
+      <div class="avatar">🎤</div>
+      <h3>Regentes em formação</h3>
+      <p>Que querem se especializar e levar suas formações ao próximo nível</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">🎵</div>
+      <h3>Cantores e coralistas</h3>
+      <p>Que desejam expandir sua atuação para o universo coral</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">🎹</div>
+      <h3>Professores de música</h3>
+      <p>Que atuam em escolas e conservatórios e precisam de titulação</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">⛪</div>
+      <h3>Líderes de grupos vocais</h3>
+      <p>Religiosos, acadêmicos e comunitários que dirigem corais</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">🧑‍🏫</div>
+      <h3>Educadores musicais</h3>
+      <p>Que usam a música como ferramenta de transformação social</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">🎓</div>
+      <h3>Preparadores vocais</h3>
+      <p>Que buscam especialização e diferenciação no mercado</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">🎼</div>
+      <h3>Músicos práticos</h3>
+      <p>Que querem atuar com canto coletivo e regência de corais</p>
+    </div>
+    <div class="audience-card">
+      <div class="avatar">🎧</div>
+      <h3>Profissionais autônomos</h3>
+      <p>Que buscam profissionalização real na área coral</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETÊNCIAS -->
+<section class="page comp-section">
+  <div class="section-header">
+    <div class="eyebrow">Resultados de aprendizagem</div>
+    <h2>O que você vai dominar ao final do curso</h2>
+    <p>Competências práticas que você aplica desde a primeira disciplina.</p>
+  </div>
+  <div class="card-grid" style="max-width: 900px;">
+    <div class="comp-item">
+      <div class="comp-num">1</div>
+      <div>
+        <h3>Técnica Vocal Aplicada ao Canto Coral</h3>
+        <p>Domínio da produção vocal, respiração, articulação e projeção em contexto de grupo.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">2</div>
+      <div>
+        <h3>Afinação e Construção de Sonoridade em Grupo</h3>
+        <p>Desenvolvimento da escuta musical coletiva e blend vocal para corais profissionais.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">3</div>
+      <div>
+        <h3>Liderança e Condução de Coros</h3>
+        <p>Gestão de ensaios, comunicação gestual, didática de regência e motivação de coralistas.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">4</div>
+      <div>
+        <h3>Leitura e Interpretação de Partituras Corais</h3>
+        <p>Percepção musical, análise harmônica e leitura rítmica aplicada ao repertório coral.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">5</div>
+      <div>
+        <h3>Metodologias de Ensaio Coral</h3>
+        <p>Planejamento de ensaios, resolução de problemas técnicos e gestão do tempo de ensaio.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">6</div>
+      <div>
+        <h3>Prática de Regência Aplicada</h3>
+        <p>Batuta, linguagem gestual, preparação de entradas e condução de performances reais.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">7</div>
+      <div>
+        <h3>Didática e Formação de Grupos Vocais</h3>
+        <p>Montagem de corais infantis, juvenis, adultos e comunitários do zero.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-num">8</div>
+      <div>
+        <h3>Performance e Interpretação Coral</h3>
+        <p>Expressão musical, comunicação cênica e preparação para recitais e concertos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section class="page disc-section">
+  <div class="section-header">
+    <div class="eyebrow">Grade curricular oficial</div>
+    <h2>Disciplinas extraídas do cronograma acadêmico</h2>
+    <p>Uma grade robusta que une ciência da voz, prática coral e pesquisa musical.</p>
+  </div>
+  <div class="card-grid" style="max-width: 1100px;">
+    <div class="disc-block">
+      <h3><span class="icon">🇧🇷</span> História e Repertório</h3>
+      <div class="disc-list">
+        <span class="disc-tag">História da Canção Brasileira</span>
+      </div>
+    </div>
+    <div class="disc-block">
+      <h3><span class="icon">🎤</span> Ciência e Técnica Vocal</h3>
+      <div class="disc-list">
+        <span class="disc-tag">Fisiologia e Ciência da Voz Cantada</span>
+        <span class="disc-tag">Pedagogia Vocal – Tradicional e Contemporânea</span>
+        <span class="disc-tag">Acústica da Voz (espectrograma)</span>
+        <span class="disc-tag">Avaliação Técnico Vocal e Exercícios</span>
+        <span class="disc-tag">Técnica Vocal: pressão subglótica, glótica, supraglótica e psicoacústica</span>
+      </div>
+    </div>
+    <div class="disc-block">
+      <h3><span class="icon">🎼</span> Prática de Canto Coral</h3>
+      <div class="disc-list">
+        <span class="disc-tag">Prática de Canto Coral Madrigal</span>
+        <span class="disc-tag">Prática de Canto Coral – Música de Câmara</span>
+        <span class="disc-tag">Prática de Canto Coral – MCC (Música Cristã Contemporânea / Gospel)</span>
+        <span class="disc-tag">Prática de Canto Coral – MPB</span>
+        <span class="disc-tag">Prática de Canto Coral – Corais Norte-Americanos</span>
+      </div>
+    </div>
+    <div class="disc-block">
+      <h3><span class="icon">📖</span> Pesquisa e Conclusão</h3>
+      <div class="disc-list">
+        <span class="disc-tag">Metodologia de Pesquisa Aplicada à Música</span>
+        <span class="disc-tag">Horas Complementares</span>
+        <span class="disc-tag">TCC / Artigo Científico</span>
+      </div>
+    </div>
+  </div>
+  <div class="workshop-box">
+    <div class="wk-label">Workshop Especial</div>
+    <div class="wk-title">Voz, Emoção e Corpo – As relações entre Psicologia, Performance e o Eu Cênico</div>
+    <div class="wk-desc">Um encontro imersivo que conecta saúde vocal, expressão emocional e presença de palco para corais e solistas.</div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section class="page disc-section" style="background: var(--white);">
+  <div class="section-header">
+    <div class="eyebrow">Calendário acadêmico</div>
+    <h2>Cronograma de aulas ao vivo</h2>
+    <p>De maio de 2026 a junho de 2027. Aulas já disponíveis + encontros ao vivo + recital final.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Módulo</th>
+          <th>Disciplina</th>
+          <th>Data</th>
+          <th>Docente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="module-num">1</span></td>
+          <td>Workshop — Voz, Emoção e Corpo + História da Canção Brasileira</td>
+          <td>Já disponível</td>
+          <td class="docente-name">Prof. Esp. Ábner Calil</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">2</span></td>
+          <td>Fisiologia e Ciência da Voz Cantada</td>
+          <td>24/05/2026</td>
+          <td class="docente-name">Profa. Ms. Fga. Flávia Caraíbas</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">3</span></td>
+          <td>Pedagogia Vocal – Tradicional e Contemporânea</td>
+          <td>13/06/2026</td>
+          <td class="docente-name">Prof. Esp. Ábner Calil</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">4</span></td>
+          <td>Acústica da Voz – uso de espectrograma</td>
+          <td>22/08/2026</td>
+          <td class="docente-name">Profa. Ms. Fga. Flávia Caraíbas</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">5</span></td>
+          <td>Técnica Vocal: pressões e psicoacústica</td>
+          <td>12/09/2026</td>
+          <td class="docente-name">Prof. Esp. Ábner Calil</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">6</span></td>
+          <td>Avaliação Técnico Vocal e Estratégias de Exercícios</td>
+          <td>03/10/2026</td>
+          <td class="docente-name">Profa. Ms. Fga. Flávia Caraíbas</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">7</span></td>
+          <td>Metodologia de Pesquisa Aplicada à Música</td>
+          <td>08/11/2026</td>
+          <td class="docente-name">Prof. Dr. Felipe Salles</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">8</span></td>
+          <td>Prática de Canto Coral Madrigal e Música de Câmara</td>
+          <td>05/12/2026</td>
+          <td class="docente-name">Prof. Dr. André Luiz</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">9</span></td>
+          <td>Prática de Canto Coral – MCC (Gospel)</td>
+          <td>21/02/2027</td>
+          <td class="docente-name">Prof. Esp. Ábner Calil</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">10</span></td>
+          <td>Prática de Canto Coral – MPB</td>
+          <td>06/03/2027</td>
+          <td class="docente-name">Prof. Esp. Ábner Calil</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">11</span></td>
+          <td>Prática de Canto Coral – Corais Norte-Americanos</td>
+          <td>22/05/2027</td>
+          <td class="docente-name">Prof. Esp. Ábner Calil</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">12</span></td>
+          <td>Recital – Avaliação Prática: Repertório e Interpretação</td>
+          <td>19/06/2027</td>
+          <td class="docente-name">Corpo Docente</td>
+        </tr>
+        <tr>
+          <td><span class="module-num">13</span></td>
+          <td>Horas Complementares e TCC / Artigo Científico</td>
+          <td>Contínuo</td>
+          <td class="docente-name">Orientação Individual</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CORPO DOCENTE -->
+<section class="page faculty-section">
+  <div class="section-header">
+    <div class="eyebrow">Corpo docente</div>
+    <h2>Aprenda com quem vive e respira música coral</h2>
+    <p>Professores atuantes no mercado, com titulação e experiência comprovada.</p>
+  </div>
+  <div class="card-grid" style="max-width: 1000px;">
+    <div class="faculty-card">
+      <div class="faculty-photo">ÁC</div>
+      <h3>Prof. Esp. Ábner Calil</h3>
+      <div class="role">Especialista</div>
+      <div class="area">História da Canção, Pedagogia Vocal, Prática Coral e MCC</div>
+      <div class="highlight">Responsável por 7 dos 12 módulos do curso — referência em formação coral prática</div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">FC</div>
+      <h3>Profa. Ms. Fga. Flávia Caraíbas</h3>
+      <div class="role">Mestre e Fonoaudióloga</div>
+      <div class="area">Fisiologia da Voz, Acústica Vocal e Avaliação Técnico-Vocal</div>
+      <div class="highlight">Especialista em saúde vocal, ciência da fala e análise espectrográfica</div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">FS</div>
+      <h3>Prof. Dr. Felipe Salles</h3>
+      <div class="role">Doutor</div>
+      <div class="area">Metodologia de Pesquisa Aplicada à Música</div>
+      <div class="highlight">Pesquisador com doutorado — orienta o desenvolvimento do artigo científico</div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-photo">AL</div>
+      <h3>Prof. Dr. André Luiz</h3>
+      <div class="role">Doutor</div>
+      <div class="area">Prática de Canto Coral Madrigal e Música de Câmara</div>
+      <div class="highlight">Especialista em repertório clássico e direção de formações vocais de câmara</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="page diff-section">
+  <div class="section-header">
+    <div class="eyebrow">Diferenciais</div>
+    <h2>Por que a FETES Polo Alpha?</h2>
+    <p>Uma pós-graduação pensada para quem quer ir além do diploma.</p>
+  </div>
+  <div class="card-grid">
+    <div class="diff-card">
+      <div class="card-icon">🔥</div>
+      <h3>Aulas ao vivo</h3>
+      <p>Interação real em tempo real com o professor, não apenas gravações. Pergunte, pratique e receba feedback.</p>
+    </div>
+    <div class="diff-card">
+      <div class="card-icon">📼</div>
+      <h3>Aulas gravadas disponíveis 24h</h3>
+      <p>Perdeu uma aula? Revise quando quiser. A plataforma fica aberta durante todo o curso.</p>
+    </div>
+    <div class="diff-card">
+      <div class="card-icon">⏰</div>
+      <h3>Flexibilidade total de estudo</h3>
+      <p>100% EAD. Estude de qualquer lugar do Brasil sem abandonar seus compromissos profissionais.</p>
+    </div>
+    <div class="diff-card">
+      <div class="card-icon">📜</div>
+      <h3>Certificação reconhecida pelo MEC</h3>
+      <p>Certificado de pós-graduação lato sensu, válido para concursos, progressão e titulação.</p>
+    </div>
+    <div class="diff-card">
+      <div class="card-icon">🎯</div>
+      <h3>Formação prática e aplicada</h3>
+      <p>Cada disciplina exige produção prática que você aplica imediatamente no seu coral, igreja ou escola.</p>
+    </div>
+    <div class="diff-card">
+      <div class="card-icon">💼</div>
+      <h3>Conteúdo voltado para o mercado</h3>
+      <p>MPB, gospel, música de câmara, corais norte-americanos e madrigal — repertório que gera trabalho real.</p>
+    </div>
+    <div class="diff-card">
+      <div class="card-icon">🤝</div>
+      <h3>Suporte acadêmico</h3>
+      <p>Acompanhamento na produção do artigo científico, horas complementares e orientação de TCC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section class="page market-section">
+  <div class="section-header">
+    <div class="eyebrow">Oportunidades</div>
+    <h2>Onde você pode atuar após se formar?</h2>
+    <p>O diploma abre portas em múltiplas frentes do mercado cultural e educacional.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card market-card">
+      <div class="card-icon">🎭</div>
+      <h3>Coros profissionais e amadores</h3>
+      <p>Regência, direção vocal e preparação de coralistas para grupos de todos os níveis.</p>
+    </div>
+    <div class="card market-card">
+      <div class="card-icon">⛪</div>
+      <h3>Igrejas e instituições religiosas</h3>
+      <p>Direção de corais paroquiais, grupos de louvor e projetos de música sacra e gospel.</p>
+    </div>
+    <div class="card market-card">
+      <div class="card-icon">🏫</div>
+      <h3>Escolas de música e conservatórios</h3>
+      <p>Docência, regência de corais juvenis e coordenação de núcleos musicais.</p>
+    </div>
+    <div class="card market-card">
+      <div class="card-icon">🏛️</div>
+      <h3>Projetos culturais e sociais</h3>
+      <p>Coros comunitários, projetos de inclusão social e desenvolvimento humano pela música.</p>
+    </div>
+    <div class="card market-card">
+      <div class="card-icon">📚</div>
+      <h3>Instituições de ensino</h3>
+      <p>Concursos para professor de música, projetos de cultura e orquestras comunitárias.</p>
+    </div>
+    <div class="card market-card">
+      <div class="card-icon">🎤</div>
+      <h3>Direção vocal e regência coral</h3>
+      <p>Atuação autônoma como regente contratado para eventos, concertos e produções musicais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section class="page social-section">
+  <div class="section-header">
+    <div class="eyebrow">Prova social</div>
+    <h2>Já são mais de 10.000 alunos certificados</h2>
+    <p>A FETES formou profissionais em todo o território nacional.</p>
+  </div>
+  <div class="social-proof">
+    <div class="social-item">
+      <div class="num">10.000+</div>
+      <div class="label">Alunos certificados</div>
+    </div>
+    <div class="social-item">
+      <div class="num">26</div>
+      <div class="label">Estados atendidos</div>
+    </div>
+    <div class="social-item">
+      <div class="num">4.9</div>
+      <div class="label">Avaliação média</div>
+    </div>
+    <div class="social-item">
+      <div class="num">360h</div>
+      <div class="label">Carga horária</div>
+    </div>
+  </div>
+  <a href="https://www.instagram.com/stories/highlights/18031168967084663/" class="instagram-link" target="_blank">📷 Ver feedbacks e resultados no Instagram</a>
+</section>
+
+<!-- ESTRUTURA -->
+<section class="page structure-section">
+  <div class="section-header">
+    <div class="eyebrow">Como funciona</div>
+    <h2>Estrutura da pós-graduação</h2>
+    <p>Um formato pensado para quem trabalha e estuda ao mesmo tempo.</p>
+  </div>
+  <div class="card-grid" style="max-width: 1000px;">
+    <div class="structure-card">
+      <div class="big-icon">⏱️</div>
+      <h3>360 horas de formação</h3>
+      <p>Aulas ao vivo, gravadas, workshop especial, horas complementares e produção de artigo científico.</p>
+      <div class="meta">Duração: maio/2026 a junho/2027</div>
+    </div>
+    <div class="structure-card">
+      <div class="big-icon">💻</div>
+      <h3>Aulas ao vivo + gravadas</h3>
+      <p>Encontros virtuais mensais com interação em tempo real, além de acesso permanente às gravações.</p>
+      <div class="meta">Plataforma exclusiva 24/7</div>
+    </div>
+    <div class="structure-card">
+      <div class="big-icon">🎓</div>
+      <h3>Metodologia progressiva</h3>
+      <p>Do básico ao avançado: ciência da voz, pedagogia, prática coral e recital final de avaliação.</p>
+      <div class="meta">Recital em junho/2027</div>
+    </div>
+    <div class="structure-card">
+      <div class="big-icon">📝</div>
+      <h3>Artigo científico + TCC</h3>
+      <p>Produção acadêmica orientada individualmente com acompanhamento do corpo docente.</p>
+      <div class="meta">Obrigatório para certificação</div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="page price-section" id="investimento">
+  <div class="section-header">
+    <div class="eyebrow">Investimento</div>
+    <h2>Qual o valor para transformar sua carreira?</h2>
+    <p>Um investimento que se paga com a primeira oportunidade de trabalho diferenciada.</p>
+  </div>
+  <div class="price-boxes">
+    <div class="price-box">
+      <div class="plan">Condição Especial</div>
+      <div class="price">1 + 12x</div>
+      <div class="desc">Entrada + 12 parcelas no cartão<br>Sem juros</div>
+      <a href="https://wa.me/c/5511972425302" class="btn btn-primary">Quero parcelar</a>
+    </div>
+    <div class="price-box featured">
+      <div class="plan">Pagamento à Vista</div>
+      <div class="price">R$ 2.500,00</div>
+      <div class="desc">Pagamento único<br>Pix ou boleto bancário</div>
+      <a href="https://wa.me/c/5511972425302" class="btn btn-primary">Quero à vista</a>
+    </div>
+  </div>
+  <div class="urgency-bar">⚡ INÍCIO IMEDIATO — VAGAS LIMITADAS</div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="page cta-section">
+  <h2>Torne-se um especialista em Canto Coral.<br><span>Aprenda na prática. Desenvolva técnica real.</span></h2>
+  <p>Se posicione como regente preparado para o mercado musical. A próxima turma já está aberta.</p>
+  <div class="contacts">
+    <a href="https://wa.me/c/5511972425302" class="contact-item"><span class="icon">💬</span> WhatsApp: (11) 97242-5302</a>
+    <a href="https://instagram.com/instituto__alpha" class="contact-item" target="_blank"><span class="icon">📷</span> @instituto__alpha</a>
+    <a href="mailto:polo.alpha@fetes.edu.br" class="contact-item"><span class="icon">✉️</span> polo.alpha@fetes.edu.br</a>
+    <a href="https://www.fetes.edu.br" class="contact-item" target="_blank"><span class="icon">🌐</span> fetes.edu.br</a>
+  </div>
+  <div class="cta-hero" style="margin-top: 40px;">
+    <a href="https://wa.me/c/5511972425302" class="btn btn-primary">🚀 Fazer minha matrícula agora</a>
+  </div>
+  <div style="margin-top: 50px; font-size: 12px; opacity: 0.6;">
+    Faculdade de Educação e Tecnologia do Espírito Santo — Polo Alpha<br>
+    Certificação válida em todo o território nacional
+  </div>
+</section>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/c/5511972425302" class="fab-wa" target="_blank">💬</a>
+
+</body>
+</html>
